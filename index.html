@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anthony Hernandez — Full Stack Developer. Building the future, one line at a time.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Anthony Hernandez • Full Stack Developer</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+  <!-- Vertical Grid Lines (mooh.dev inspired) -->
+  <div class="vertical-lines">
+    <div class="v-line"></div>
+    <div class="v-line"></div>
+    <div class="v-line"></div>
+    <div class="v-line"></div>
+  </div>
+
+  <!-- SVG Filters for Liquid Text Effect -->
+  <div class="svg-filters">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="liquid-filter">
+          <feTurbulence type="turbulence" baseFrequency="0.015" numOctaves="3" seed="2" result="turbulence"/>
+          <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Noise Canvas -->
+  <canvas id="noise-canvas"></canvas>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- ====== PRELOADER ====== -->
+  <div id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-monogram">AH</div>
+      <div class="preloader-tagline">Full Stack Developer</div>
+      <div class="progress-container">
+        <div id="progress-bar"></div>
+      </div>
+      <div id="progress-text">0%</div>
+    </div>
+  </div>
+
+  <!-- ====== GLASSMORPHISM NAVBAR ====== -->
+  <nav id="navbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="#hero" class="navbar-logo">AH<span class="logo-dot">.</span></a>
+      <div class="navbar-links">
+        <a href="#about" class="nav-link magnetic-btn"><span class="flip-text" data-text="About">About</span></a>
+        <a href="#skills" class="nav-link magnetic-btn"><span class="flip-text" data-text="Skills">Skills</span></a>
+        <a href="#projects" class="nav-link magnetic-btn"><span class="flip-text" data-text="Projects">Projects</span></a>
+        <a href="#contact" class="nav-link magnetic-btn"><span class="flip-text" data-text="Contact">Contact</span></a>
+      </div>
+      <button id="menu-btn" class="navbar-menu-btn magnetic-btn" aria-label="Open Menu">
+        <div class="hamburger-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====== ROTATING CONTACT BUTTON ====== -->
+  <a href="#contact" class="rotating-contact-btn magnetic-btn" id="rotating-contact">
+    <svg class="rotating-text" viewBox="0 0 200 200">
+      <defs>
+        <path id="circlePath" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/>
+      </defs>
+      <text>
+        <textPath href="#circlePath" class="circle-text">
+          • contact me • contact me • contact me 
+        </textPath>
+      </text>
+    </svg>
+    <span class="contact-arrow">↗</span>
+  </a>
+
+  <!-- ====== FULL-SCREEN MENU OVERLAY ====== -->
+  <div id="menu-overlay">
+    <button id="menu-close-btn" aria-label="Close Menu">
+      <div class="close-icon">✕</div>
+    </button>
+    <nav class="menu-content">
+      <a href="#hero" class="menu-item" onclick="menuController.close()">Home</a>
+      <a href="#about" class="menu-item" onclick="menuController.close()">About</a>
+      <a href="#skills" class="menu-item" onclick="menuController.close()">Skills</a>
+      <a href="#projects" class="menu-item" onclick="menuController.close()">Projects</a>
+      <a href="#contact" class="menu-item" onclick="menuController.close()">Contact</a>
+    </nav>
+    <div class="menu-email">
+      <a href="mailto:hello@anthonyhernandez.dev">✉ hello@anthonyhernandez.dev</a>
+    </div>
+  </div>
+
+  <!-- ====== HERO SECTION ====== -->
+  <section id="hero">
+    <div class="grid-pattern"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Big Background Text -->
+    <div class="hero-bg-text" data-parallax="0.3">ANTHONY</div>
+
+    <div class="hero-text-container">
+      <h1 class="hero-title" data-parallax="1.5">
+        <span class="line split-text">Full Stack</span>
+        <span class="line split-text">Developer</span>
+      </h1>
+      <p class="hero-subtitle" id="typing-subtitle" data-text="Building the future, one line at a time."></p>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ====== MARQUEE TICKER ====== -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>FULL STACK DEVELOPER</span>
+        <span class="marquee-dot">◆</span>
+        <span>WEB DESIGN</span>
+        <span class="marquee-dot">◆</span>
+        <span>REACT</span>
+        <span class="marquee-dot">◆</span>
+        <span>NODE.JS</span>
+        <span class="marquee-dot">◆</span>
+        <span>TYPESCRIPT</span>
+        <span class="marquee-dot">◆</span>
+        <span>NEXT.JS</span>
+        <span class="marquee-dot">◆</span>
+        <span>PYTHON</span>
+        <span class="marquee-dot">◆</span>
+        <span>UI/UX</span>
+        <span class="marquee-dot">◆</span>
+        <span>FULL STACK DEVELOPER</span>
+        <span class="marquee-dot">◆</span>
+        <span>WEB DESIGN</span>
+        <span class="marquee-dot">◆</span>
+        <span>REACT</span>
+        <span class="marquee-dot">◆</span>
+        <span>NODE.JS</span>
+        <span class="marquee-dot">◆</span>
+        <span>TYPESCRIPT</span>
+        <span class="marquee-dot">◆</span>
+        <span>NEXT.JS</span>
+        <span class="marquee-dot">◆</span>
+        <span>PYTHON</span>
+        <span class="marquee-dot">◆</span>
+        <span>UI/UX</span>
+        <span class="marquee-dot">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== ABOUT SECTION ====== -->
+  <section id="about" class="section">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="section-label">About Me</div>
+          <h2 class="about-heading">Crafting digital<br>experiences with<br>precision & passion</h2>
+          <p class="about-text">
+            I'm Anthony Hernandez, a Full Stack Developer passionate about building 
+            high-performance web applications and seamless user experiences. I specialize in 
+            modern JavaScript frameworks, backend architectures, and everything in between. 
+            Every line of code is an opportunity to create something extraordinary.
+          </p>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card tilt-card" id="stat-1">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-card tilt-card" id="stat-2">
+            <div class="stat-number">25+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-card tilt-card" id="stat-3">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Technologies</div>
+          </div>
+          <div class="stat-card tilt-card" id="stat-4">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Lines of Code</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TECH LOGOS MARQUEE ====== -->
+  <div class="logo-cloud-section">
+    <div class="logo-cloud-label">Technologies I Work With</div>
+    <div class="logo-cloud-track">
+      <div class="logo-cloud-content">
+        <span class="tech-logo">React</span>
+        <span class="tech-logo">Next.js</span>
+        <span class="tech-logo">Vue.js</span>
+        <span class="tech-logo">TypeScript</span>
+        <span class="tech-logo">Node.js</span>
+        <span class="tech-logo">Python</span>
+        <span class="tech-logo">PostgreSQL</span>
+        <span class="tech-logo">MongoDB</span>
+        <span class="tech-logo">AWS</span>
+        <span class="tech-logo">Docker</span>
+        <span class="tech-logo">Figma</span>
+        <span class="tech-logo">Git</span>
+        <!-- duplicate for seamless loop -->
+        <span class="tech-logo">React</span>
+        <span class="tech-logo">Next.js</span>
+        <span class="tech-logo">Vue.js</span>
+        <span class="tech-logo">TypeScript</span>
+        <span class="tech-logo">Node.js</span>
+        <span class="tech-logo">Python</span>
+        <span class="tech-logo">PostgreSQL</span>
+        <span class="tech-logo">MongoDB</span>
+        <span class="tech-logo">AWS</span>
+        <span class="tech-logo">Docker</span>
+        <span class="tech-logo">Figma</span>
+        <span class="tech-logo">Git</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SKILLS SECTION ====== -->
+  <section id="skills" class="section">
+    <div class="section-inner">
+      <div class="section-label reveal">What I Do</div>
+      <h2 class="about-heading reveal">Technologies &<br>Expertise</h2>
+      <div class="skills-grid">
+        <div class="skill-card tilt-card reveal" id="skill-frontend">
+          <div class="skill-number">01</div>
+          <span class="skill-icon">⚡</span>
+          <div class="skill-name">Frontend Development</div>
+          <div class="skill-desc">React, Next.js, Vue.js, TypeScript — building responsive, fast, and beautiful interfaces.</div>
+        </div>
+        <div class="skill-card tilt-card reveal" id="skill-backend">
+          <div class="skill-number">02</div>
+          <span class="skill-icon">🔧</span>
+          <div class="skill-name">Backend Development</div>
+          <div class="skill-desc">Node.js, Python, Express, Django — scalable APIs and server-side architectures.</div>
+        </div>
+        <div class="skill-card tilt-card reveal" id="skill-database">
+          <div class="skill-number">03</div>
+          <span class="skill-icon">🗄️</span>
+          <div class="skill-name">Database & Cloud</div>
+          <div class="skill-desc">PostgreSQL, MongoDB, Firebase, AWS — data management and cloud infrastructure.</div>
+        </div>
+        <div class="skill-card tilt-card reveal" id="skill-design">
+          <div class="skill-number">04</div>
+          <span class="skill-icon">🎨</span>
+          <div class="skill-name">UI/UX Design</div>
+          <div class="skill-desc">Figma, design systems, accessibility — creating intuitive and stunning user experiences.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS SECTION ====== -->
+  <section id="projects" class="section">
+    <div class="section-inner">
+      <div class="section-label reveal">Selected Work</div>
+      <h2 class="about-heading reveal">Featured<br>Projects</h2>
+      <div class="projects-list">
+        <a href="#" class="project-card reveal" id="project-1">
+          <div class="project-year">2026</div>
+          <div class="project-info">
+            <div class="project-name">E-Commerce Platform</div>
+            <div class="project-tech">Next.js • Stripe • PostgreSQL</div>
+          </div>
+          <span class="project-arrow magnetic-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </a>
+        <a href="#" class="project-card reveal" id="project-2">
+          <div class="project-year">2025</div>
+          <div class="project-info">
+            <div class="project-name">Real-Time Chat App</div>
+            <div class="project-tech">React • Socket.io • MongoDB</div>
+          </div>
+          <span class="project-arrow magnetic-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </a>
+        <a href="#" class="project-card reveal" id="project-3">
+          <div class="project-year">2025</div>
+          <div class="project-info">
+            <div class="project-name">Dashboard Analytics</div>
+            <div class="project-tech">Vue.js • D3.js • Node.js</div>
+          </div>
+          <span class="project-arrow magnetic-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </a>
+        <a href="#" class="project-card reveal" id="project-4">
+          <div class="project-year">2024</div>
+          <div class="project-info">
+            <div class="project-name">AI Content Generator</div>
+            <div class="project-tech">Python • OpenAI • FastAPI</div>
+          </div>
+          <span class="project-arrow magnetic-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TEXT MASK SECTION (like magic5 footer) ====== -->
+  <section class="text-mask-section">
+    <div class="text-mask-bg"></div>
+    <h2 class="text-mask-heading">
+      <span class="mask-line">Let's create</span>
+      <span class="mask-line accent">experiences</span>
+      <span class="mask-line">that matter.</span>
+    </h2>
+  </section>
+
+  <!-- ====== CONTACT SECTION ====== -->
+  <section id="contact" class="section">
+    <div class="section-inner">
+      <div class="section-label reveal" style="justify-content: center;">Get In Touch</div>
+      <h2 class="contact-heading reveal">Let's build<br>something great</h2>
+      <p class="contact-text reveal">
+        Got a project in mind? Let's talk about how we can work together to bring your ideas to life.
+      </p>
+      <div class="contact-links reveal">
+        <a href="mailto:hello@anthonyhernandez.dev" class="contact-link primary magnetic-btn" id="contact-email">
+          ✉ Email Me
+        </a>
+        <a href="https://github.com" target="_blank" class="contact-link magnetic-btn" id="contact-github">
+          GitHub
+        </a>
+        <a href="https://linkedin.com" target="_blank" class="contact-link magnetic-btn" id="contact-linkedin">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">AH<span class="logo-dot">.</span></span>
+        <span class="footer-name">Anthony Hernandez</span>
+      </div>
+      <p class="footer-text">© 2026 — All Rights Reserved</p>
+      <div class="footer-socials">
+        <a href="https://github.com" class="footer-social magnetic-btn" target="_blank">GitHub</a>
+        <a href="https://linkedin.com" class="footer-social magnetic-btn" target="_blank">LinkedIn</a>
+        <a href="mailto:hello@anthonyhernandez.dev" class="footer-social magnetic-btn">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/sounds.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
+
+  <!-- Init Scripts -->
+  <script>
+    // Generate floating particles
+    (function() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDuration = (8 + Math.random() * 15) + 's';
+        particle.style.animationDelay = (Math.random() * 10) + 's';
+        particle.style.width = (1 + Math.random() * 3) + 'px';
+        particle.style.height = particle.style.width;
+        if (Math.random() > 0.7) {
+          particle.style.background = 'rgba(0, 212, 255, 0.4)';
+        }
+        container.appendChild(particle);
+      }
+    })();
+
+    // Scroll reveal observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          soundManager.playHover();
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Sound effects on interactive cards
+    document.querySelectorAll('.stat-card, .skill-card, .project-card, .contact-link, .magnetic-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => soundManager.playHover());
+      el.addEventListener('click', () => soundManager.playClick());
+    });
+  </script>
+</body>
+</html>
